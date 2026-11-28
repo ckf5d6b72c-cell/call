@@ -133,7 +133,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 <script src="mqtt.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun2.l.google.com:19302']},{urls:'stun:stun.cloudflare.com:3478'},{urls:'stun:stun.sipnet.ru:3478'}]};
+const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun2.l.google.com:19302']},{urls:'stun:stun.cloudflare.com:3478'},{urls:'stun:stun.sipnet.ru:3478'},{urls:['stun:179.253.130.125:3478']},{urls:['turn:179.253.130.125:3478?transport=udp','turn:179.253.130.125:3478?transport=tcp'],username:'sosa',credential:'af9562d5d0932e09016a76e6'}]};
 const qs=new URLSearchParams(location.search),room=qs.get('r');
 // в обёртке на Neocities ссылка для ученика должна вести на адрес обёртки
 const base=/^https:\/\/sosa-castle\.neocities\.org\//.test(qs.get('base')||'')?qs.get('base'):location.origin+location.pathname;
@@ -227,9 +227,9 @@ setInterval(async()=>{
   try{const r=await pc.getStats();r.forEach(x=>{if(x.type==='candidate-pair'&&x.nominated&&x.currentRoundTripTime!=null)$('ping').textContent='· '+Math.round(x.currentRoundTripTime*1000)+' мс'})}catch(e){}
 },2000);
 
-/* ---------- сигнализация: зашифрованные записки через три публичных MQTT-брокера сразу ----------
+/* ---------- сигнализация: зашифрованные записки через свой брокер на VPS + три публичных про запас ----------
    PeerJS-сервер отдаёт российским адресам 403, поэтому знакомимся сами; хватает любого живого брокера */
-const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const BROKERS=['wss://179-253-130-125.sslip.io/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
 const me=Math.random().toString(36).slice(2,12);
 let key,topic,brokers=[];const seen=new Set();
 async function sigInit(id){
@@ -263,8 +263,12 @@ async function recv(b){
 
 /* ---------- соединение ---------- */
 function gathered(p){
+  // ждём до 3 с; если адреса ретранслятора (TURN на VPS) ещё нет — до 7 с: без него строгие сети не соединятся
   return new Promise(r=>{if(p.iceGatheringState==='complete')return r();
-    const t=setTimeout(r,3000);p.addEventListener('icegatheringstatechange',()=>{if(p.iceGatheringState==='complete'){clearTimeout(t);r()}})});
+    let relay=p.localDescription&&/ typ relay/.test(p.localDescription.sdp);
+    p.addEventListener('icecandidate',e=>{if(e.candidate&&/ typ relay/.test(e.candidate.candidate))relay=true});
+    const t1=setTimeout(()=>{if(relay)r()},3000),t2=setTimeout(r,7000);
+    p.addEventListener('icegatheringstatechange',()=>{if(p.iceGatheringState==='complete'){clearTimeout(t1);clearTimeout(t2);r()}})});
 }
 function newPC(peerId){
   closePC();
