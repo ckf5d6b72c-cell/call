@@ -2,6 +2,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#81d8d0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Созвон">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Созвон</title>
 <style>
 @font-face{font-family:Rubik;font-weight:400 800;font-display:swap;src:url(rubik-cyr.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -79,6 +86,68 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 #toast{position:fixed;z-index:40;left:50%;top:calc(var(--sat) + 76px);transform:translateX(-50%);max-width:calc(100vw - 32px);padding:11px 18px;border-radius:20px;font-size:14px;text-align:center;transition:opacity .3s,transform .4s var(--spring);pointer-events:none}
 #toast.gone{opacity:0;transform:translateX(-50%) translateY(-10px) scale(.9)}
 @media (max-width:600px){.rb{width:50px;height:50px}footer{gap:7px;padding:8px}#lv{top:auto;bottom:calc(var(--sab) + 100px);width:34vw}#lv.solo{width:calc(100vw - 32px);top:calc(var(--sat) + 76px);bottom:auto}}
+/* вход: ник + PIN */
+.seg{display:flex;background:var(--ice);border-radius:22px;padding:4px;margin:2px 0 14px}
+.seg button{flex:1;height:40px;border-radius:18px;font-weight:700;color:#5e8e8a;font-size:14.5px;transition:background .25s,color .25s}
+.seg .on{background:#fff;color:var(--blue);box-shadow:0 2px 0 var(--sky)}
+.field{display:block;width:100%;height:52px;border-radius:26px;border:0;outline:0;background:var(--ice);padding:0 20px;box-shadow:inset 0 2px 0 var(--sky);color:var(--navy);font-size:17px;font-weight:600;text-align:center}
+.field::placeholder{color:#8fb7b3;font-weight:500}
+.pin{position:relative;display:flex;gap:12px;justify-content:center;margin:12px 0 16px}
+.pin input{position:absolute;inset:0;width:100%;opacity:0;font-size:16px;caret-color:transparent;border:0}
+.pin i{width:54px;height:62px;border-radius:20px;background:var(--ice);box-shadow:inset 0 2px 0 var(--sky);display:grid;place-items:center;transition:transform .3s var(--spring)}
+.pin i.f::after{content:"";width:15px;height:15px;border-radius:50%;background:var(--navy);animation:popin .35s var(--spring)}
+.pin.focus i.cur{box-shadow:inset 0 0 0 3px var(--blue)}
+.pin.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+
+/* дом: профиль и контакты */
+#home{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(var(--sat) + 14px) 14px calc(var(--sab) + 28px)}
+.home{max-width:470px;margin:0 auto;display:flex;flex-direction:column;gap:14px;animation:popin .5s var(--spring) both}
+.top{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 10px;border-radius:33px}
+.top .who{flex:1;min-width:0}
+.top b{display:block;font-size:19px;font-weight:800;color:var(--blue);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top small{display:block;font-size:12.5px;color:#5e8e8a}
+.ava{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff;flex:none;position:relative;text-transform:uppercase}
+.ava.on::after{content:"";position:absolute;right:-2px;bottom:-2px;width:14px;height:14px;border-radius:50%;background:#2fd17f;border:3px solid #fff}
+.ib{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--ice);color:var(--blue);box-shadow:0 3px 0 var(--sky);flex:none}
+.ib svg{width:22px;height:22px}
+.box{border-radius:28px;padding:14px 14px 10px}
+.box h2{margin:2px 0 8px 6px;font-size:14px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.6px}
+.add{display:flex;gap:8px;margin-bottom:4px}
+.add .field{flex:1;min-width:0;text-align:left;height:48px;font-size:16px}
+.add button{flex:none;height:48px;padding:0 18px;border-radius:24px;background:var(--blue);color:#fff;font-weight:700;box-shadow:0 3px 0 var(--blue2)}
+.row{display:flex;align-items:center;gap:12px;padding:9px 4px}
+.row+.row{border-top:2px solid var(--ice)}
+.row .nm{flex:1;min-width:0;cursor:pointer}
+.row .nm b{display:block;font-weight:700;font-size:16.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .nm small{font-size:12.5px;color:#5e8e8a}
+.row .nm small.on{color:#1fa862;font-weight:700}
+.call{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;box-shadow:0 3px 0 var(--blue2);flex:none}
+.call svg{width:23px;height:23px}
+.mini{height:38px;padding:0 14px;border-radius:19px;font-weight:700;font-size:14px;background:var(--ice);color:var(--blue);box-shadow:0 3px 0 var(--sky);flex:none}
+.mini.go{background:var(--blue);color:#fff;box-shadow:0 3px 0 var(--blue2)}
+.mini.no{background:#ffe3e0;color:var(--orange2);box-shadow:0 3px 0 #f6bdb7}
+.empty{color:#5e8e8a;font-size:14px;padding:4px 6px 8px;line-height:1.45}
+#banners{display:flex;flex-direction:column;gap:14px}#banners:empty{display:none}
+.banner{display:flex;align-items:center;gap:12px;border-radius:24px;padding:12px 12px 12px 16px;background:var(--navy);color:#fff;font-size:14px;line-height:1.4}
+.banner div{flex:1}
+.banner .mini{background:var(--orange);color:#fff;box-shadow:0 3px 0 var(--orange2)}
+.foot{display:flex;justify-content:center;gap:18px}
+.foot button{font-size:13.5px;font-weight:700;color:#2c6b66;padding:8px}
+
+/* входящий звонок */
+#ring{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--sat) 20px var(--sab);animation:popin .45s var(--spring) both}
+#ring .ava{width:136px;height:136px;font-size:58px;border:5px solid #fff;box-shadow:0 6px 0 var(--shade);animation:knock 1.6s var(--spring) infinite}
+@keyframes knock{0%,40%,100%{transform:scale(1)}8%{transform:scale(1.09)}16%{transform:scale(1)}24%{transform:scale(1.06)}}
+#ring h1{margin:22px 0 2px;font-size:34px;font-weight:800;color:var(--navy);text-align:center;word-break:break-word}
+#ring p{margin:0 0 70px;color:#2c6b66;font-size:16px}
+.rbtns{display:flex;gap:64px}
+.rbtns div{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13.5px;font-weight:700;color:#2c6b66}
+.rbtns .rb{width:80px;height:80px}
+.rbtns .rb svg{width:36px;height:36px}
+.rb.yes{background:#2fd17f;color:#fff;box-shadow:0 4px 0 #1fa862}
+.rb.yes svg{animation:wiggle 1.6s infinite}
+@keyframes wiggle{0%,40%,100%{transform:rotate(0)}8%,24%{transform:rotate(-14deg)}16%,32%{transform:rotate(14deg)}}
 </style></head><body>
 
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -87,16 +156,61 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 <symbol id="i-scr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12.5" rx="2.5"/><path d="M8.5 20.5h7M12 13V7.5M9.5 10 12 7.5 14.5 10"/></symbol>
 <symbol id="i-set" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></symbol>
 <symbol id="i-end" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></symbol>
 <symbol id="i-note" viewBox="0 0 24 24" fill="currentColor"><path d="M9 17.5a3 3 0 1 1-2-2.83V5.2a1 1 0 0 1 .76-.97l10-2.5A1 1 0 0 1 19 2.7v12.8a3 3 0 1 1-2-2.83V6.3l-8 2v9.2z"/></symbol>
 </defs></svg>
 
-<div id="lobby" class="card flat">
+<div id="lobby" class="card flat hide">
   <div class="logo"><svg><use href="#i-note"/></svg></div>
   <h1 id="lt">Созвон</h1>
   <p id="ls">Видео, звук для музыки и показ экрана. Ничего ставить не надо.</p>
   <button id="go" class="big press">Начать</button>
   <div id="lerr" class="err hide"></div>
   <div class="tip">Лучше открывать в Chrome. Для музыкального звука нужны наушники.</div>
+</div>
+
+<div id="auth" class="card flat hide">
+  <div class="logo"><svg><use href="#i-note"/></svg></div>
+  <h1>Созвон</h1>
+  <div class="seg"><button id="tIn" class="on">Вход</button><button id="tUp">Новый профиль</button></div>
+  <input id="aNick" class="field" placeholder="Ник" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="16">
+  <label class="pin" id="pinBox"><input id="aPin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="PIN из 4 цифр"><i></i><i></i><i></i><i></i></label>
+  <button id="aGo" class="big press">Войти</button>
+  <div id="aErr" class="err hide"></div>
+  <div class="tip" id="aTip">Пришла ссылка на урок? Просто открой её — профиль не нужен.</div>
+</div>
+
+<div id="home" class="hide"><div class="home">
+  <div class="top flat">
+    <div class="ava on" id="hAva"></div>
+    <div class="who"><b id="hNick"></b><small id="hSub">в сети</small></div>
+    <button class="ib press" id="hLink" title="Ссылка для учеников"><svg><use href="#i-link"/></svg></button>
+  </div>
+  <div id="banners"></div>
+  <div class="box flat" id="reqBox">
+    <h2>Хотят в контакты</h2><div id="reqList"></div>
+  </div>
+  <div class="box flat">
+    <h2>Контакты</h2>
+    <div id="frList"></div>
+  </div>
+  <div class="box flat">
+    <h2>Добавить</h2>
+    <form class="add" id="addF"><input id="addNick" class="field" placeholder="Ник друга" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="16" enterkeyhint="send"><button class="press">Позвать</button></form>
+    <div id="outList"></div>
+  </div>
+  <div class="foot"><button id="hLink2">Ссылка для учеников</button><button id="hOut">Выйти</button></div>
+</div></div>
+
+<div id="ring" class="hide">
+  <div class="ava" id="rAva"></div>
+  <h1 id="rName"></h1>
+  <p>звонит тебе</p>
+  <div class="rbtns">
+    <div><button class="rb end" id="rNo"><svg><use href="#i-end"/></svg></button>Сбросить</div>
+    <div><button class="rb yes" id="rYes"><svg><use href="#i-end"/></svg></button>Ответить</div>
+  </div>
 </div>
 
 <div id="stage" class="hide">
@@ -113,10 +227,10 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 </div>
 
 <div id="wait" class="card flat hide">
-  <h1>Ссылка для ученика</h1>
+  <h1 id="wt">Ссылка для ученика</h1>
   <p id="ws">Скинь её, человек откроет в браузере и сразу будет на связи.</p>
-  <div class="link"><span id="url"></span><button id="copy" class="press">Копировать</button></div>
-  <div class="tip">Ссылка всегда одна и та же: можно скинуть один раз и звонить по ней на каждый урок.</div>
+  <div class="link" id="wl"><span id="url"></span><button id="copy" class="press">Копировать</button></div>
+  <div class="tip" id="wtip">Ссылка всегда одна и та же: можно скинуть один раз и звонить по ней на каждый урок.</div>
 </div>
 
 <div id="sheet" class="flat hide">
@@ -129,7 +243,6 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 </div>
 
 <div id="toast" class="flat gone"></div>
-
 <script src="mqtt.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -137,7 +250,10 @@ const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.googl
 const qs=new URLSearchParams(location.search),room=qs.get('r');
 // в обёртке на Neocities ссылка для ученика должна вести на адрес обёртки
 const base=/^https:\/\/sosa-castle\.neocities\.org\//.test(qs.get('base')||'')?qs.get('base'):location.origin+location.pathname;
-const isHost=!room;
+const API='https://179-253-130-125.sslip.io/api';
+// режим: link-host (учитель по ссылке), link-guest (ученик по ссылке), call-host (я звоню контакту), call-guest (мне звонят)
+let mode=null,curRoom=null,peerNick=null,byeGot=false,connectedOnce=false,chkT,reT;
+const isHostM=()=>mode==='link-host'||mode==='call-host';
 
 let pc,ctl,onSig,ac,dest,micGain,micSrc,scrGain,scrSrc,an,micStream,camTrack,blankTrack,scrStream,out;
 let micOn=true,camOn=true,sharing=false,ended=false,micId='',camId='';
@@ -283,7 +399,7 @@ function newPC(peerId){
   let dt;
   p.onconnectionstatechange=()=>{
     if(pc!==p)return;clearTimeout(dt);
-    if(p.connectionState==='connected'){status('на связи',true);tune();$('lv').classList.remove('solo');$('wait').classList.add('hide')}
+    if(p.connectionState==='connected'){connectedOnce=true;clearTimeout(reT);status('на связи',true);tune();$('lv').classList.remove('solo');$('wait').classList.add('hide')}
     else if(p.connectionState==='disconnected'){status('связь подвисла…');dt=setTimeout(()=>{if(pc===p&&p.connectionState!=='connected')lost()},10000)}
     else if(p.connectionState==='failed')lost();
   };
@@ -292,22 +408,30 @@ function newPC(peerId){
 function closePC(){if(pc){const p=pc;pc=null;ctl=null;try{p.close()}catch(e){}}}
 function lost(){
   closePC();$('rv').srcObject=null;$('rv').classList.remove('screen');
-  if(isHost){$('lv').classList.add('solo');$('wait').classList.remove('hide');$('ws').textContent='Ученик вышел. Он может зайти снова по той же ссылке.';status('ждём ученика')}
-  else if(!ended)status('связь оборвалась, перезваниваю…');
+  if(ended)return;
+  if(mode==='call-host'||mode==='call-guest'){
+    if(byeGot)return endCall((peerNick||'Собеседник')+' положил трубку');
+    status('связь оборвалась, восстанавливаю…');$('lv').classList.add('solo');
+    clearTimeout(reT);reT=setTimeout(()=>{if(!pc||pc.connectionState!=='connected')endCall('Связь оборвалась')},30000);
+    return;
+  }
+  if(mode==='link-host'){$('lv').classList.add('solo');$('wait').classList.remove('hide');$('ws').textContent='Ученик вышел. Он может зайти снова по той же ссылке.';status('ждём ученика')}
+  else status('связь оборвалась, перезваниваю…');
 }
 
-/* ---------- хозяин: постоянная ссылка, ждёт «привет» от ученика и шлёт предложение ---------- */
-function hostId(){
-  let id;try{id=localStorage.getItem('sosacall-id')}catch(e){}
-  if(!id){id='sosa-'+Math.random().toString(36).slice(2,8)+Math.random().toString(36).slice(2,6);try{localStorage.setItem('sosacall-id',id)}catch(e){}}
-  return id;
-}
-async function startHost(){
-  const id=hostId();
-  $('url').textContent=base+'?r='+id;
+/* ---------- хозяин: ждёт «привет» и шлёт предложение. Ссылка для ученика или звонок контакту ---------- */
+function legacyRoom(){try{return localStorage.getItem('sosacall-id')}catch(e){return null}}
+async function startHost(id,peer){
+  if(peer){
+    $('wt').textContent='Звоню '+peer+'…';$('ws').textContent='Ждём, пока ответит';
+    $('wl').classList.add('hide');$('wtip').classList.add('hide');
+  }else{
+    $('wt').textContent='Ссылка для ученика';$('ws').textContent='Скинь её, человек откроет в браузере и сразу будет на связи.';
+    $('url').textContent=base+'?r='+id;$('wl').classList.remove('hide');$('wtip').classList.remove('hide');
+  }
   $('wait').classList.remove('hide');$('lv').classList.add('solo');status('подключаюсь…');
   await sigInit(id);
-  const chk=setInterval(()=>{if(!pc)status(sigOk()?'ждём ученика':'нет связи с сервером, пробую ещё…')},1500);
+  clearInterval(chkT);chkT=setInterval(()=>{if(!pc)status(sigOk()?(peer?'звоню…':'ждём ученика'):'нет связи с сервером, пробую ещё…')},1500);
   onSig=async o=>{
     if(o.t==='hello'){
       if(pc&&pc.peerId===o.from&&(pc.connectionState==='connected'||Date.now()-pc.born<15000))return; // повторный привет, уже соединяемся
@@ -318,22 +442,23 @@ async function startHost(){
       sig({t:'offer',to:o.from,sdp:p.localDescription.sdp});
     }else if(o.t==='answer'&&pc&&pc.peerId===o.from&&pc.signalingState==='have-local-offer'){
       await pc.setRemoteDescription({type:'answer',sdp:o.sdp});
-    }else if(o.t==='bye'&&pc&&pc.peerId===o.from)lost();
+    }else if(o.t==='bye'&&(mode==='call-host'||(pc&&pc.peerId===o.from))){byeGot=true;lost()}
   };
 }
 
-/* ---------- ученик: шлёт «привет», пока не соединится ---------- */
+/* ---------- гость: шлёт «привет», пока не соединится ---------- */
 let helloT;
-async function startGuest(){
+async function startGuest(id){
   status('подключаюсь…');
-  await sigInit(room);
+  await sigInit(id);
   let lastOffer=0;
+  clearInterval(helloT);
   helloT=setInterval(()=>{
     if(ended)return;
     if(!sigOk()){status('нет связи с сервером, пробую ещё…');return}
     const busy=pc&&(pc.connectionState==='connected'||Date.now()-lastOffer<20000);
     if(busy)return;
-    if(!pc)status(lastOffer?'перезваниваю…':'ждём, пока учитель зайдёт…');
+    if(!pc)status(lastOffer?'перезваниваю…':mode==='call-guest'?'соединяю…':'ждём, пока учитель зайдёт…');
     sig({t:'hello'});
   },2500);
   onSig=async o=>{
@@ -344,31 +469,65 @@ async function startGuest(){
       const ans=await p.createAnswer();await p.setLocalDescription({type:'answer',sdp:sdp(ans.sdp)});
       await gathered(p);if(pc!==p)return;
       sig({t:'answer',to:o.from,sdp:p.localDescription.sdp});
-    }else if(o.t==='bye'&&pc&&pc.peerId===o.from)hangup('Учитель завершил звонок');
+    }else if(o.t==='bye'&&(mode==='call-guest'||(pc&&pc.peerId===o.from))){
+      if(mode==='call-guest'){byeGot=true;endCall((peerNick||'Собеседник')+' положил трубку')}
+      else hangup('Учитель завершил звонок');
+    }
   };
 }
+
+/* ---------- старт и конец звонка ---------- */
+let meterOn=false;
+async function prepMedia(){
+  if(!ac)buildGraph();await ac.resume();
+  await openMic();await openCam();if(!blankTrack)blankTrack=blank();
+  camOn=!!camTrack;$('bCam').classList.toggle('off',!camOn);
+  micOn=true;micGain.gain.value=+$('sGain').value;$('bMic').classList.remove('off');
+  out=new MediaStream([dest.stream.getAudioTracks()[0],curVideo()]);
+}
+function stopMedia(){
+  micStream&&micStream.getTracks().forEach(t=>t.stop());micStream=null;
+  camTrack&&camTrack.stop();camTrack=null;
+}
+function enterStage(){
+  ended=false;byeGot=false;connectedOnce=false;
+  ['lobby','auth','home','ring'].forEach(i=>$(i).classList.add('hide'));
+  $('stage').classList.remove('hide');
+  showLocal();if(!meterOn){meterOn=true;meter()}fillDevices();
+}
+function teardown(){
+  ended=true;clearInterval(helloT);clearInterval(chkT);clearTimeout(reT);closePC();
+  brokers.forEach(c=>{try{c.end(false)}catch(e){}});brokers=[];
+  if(sharing)stopShare();
+  stopMedia();
+  $('rv').srcObject=null;$('lv').srcObject=null;
+  ['stage','wait','sheet'].forEach(i=>$(i).classList.add('hide'));$('bSet').classList.remove('on');
+}
+async function endCall(why){
+  if(ended&&!mode)return;
+  const m=mode,r=curRoom;
+  if(m==='call-host'&&!connectedOnce&&!byeGot)api('/call/cancel',{room:r}).catch(()=>{});
+  if((m==='call-host'||m==='call-guest')&&!byeGot&&sigOk())try{await sig({t:'bye'})}catch(e){}
+  teardown();mode=null;curRoom=null;peerNick=null;
+  if(tok)showHome();else{$('lobby').classList.remove('hide')}
+  if(why)toast(why);
+}
 function hangup(why){
-  ended=true;clearInterval(helloT);closePC();
-  micStream&&micStream.getTracks().forEach(t=>t.stop());camTrack&&camTrack.stop();
-  $('stage').classList.add('hide');$('lobby').classList.remove('hide');
+  if(mode!=='link-guest')return endCall(why);
+  teardown();
+  $('lobby').classList.remove('hide');
   $('lt').textContent=why;$('ls').textContent='Чтобы зайти снова, обнови страницу.';$('go').classList.add('hide');
 }
 
 /* ---------- кнопки ---------- */
 $('go').onclick=async()=>{
   $('go').disabled=true;$('go').textContent='Разрешаю доступ…';$('lerr').classList.add('hide');
-  try{
-    buildGraph();await ac.resume();
-    await openMic();await openCam();blankTrack=blank();
-  }catch(e){
-    $('go').disabled=false;$('go').textContent=isHost?'Начать':'Войти в звонок';
+  try{await prepMedia()}
+  catch(e){
+    stopMedia();$('go').disabled=false;$('go').textContent='Войти в звонок';
     $('lerr').textContent='Браузер не дал микрофон. Разреши доступ (значок в адресной строке) и нажми ещё раз.';$('lerr').classList.remove('hide');return;
   }
-  out=new MediaStream([dest.stream.getAudioTracks()[0],curVideo()]);
-  if(!camTrack){camOn=false;$('bCam').classList.add('off')}
-  $('lobby').classList.add('hide');$('stage').classList.remove('hide');
-  showLocal();meter();fillDevices();
-  isHost?startHost():startGuest();
+  mode='link-guest';enterStage();startGuest(room);
 };
 $('bMic').onclick=()=>{micOn=!micOn;micGain.gain.value=micOn?+$('sGain').value:0;$('bMic').classList.toggle('off',!micOn);toast(micOn?'Микрофон включён':'Микрофон выключен',1500)};
 $('bCam').onclick=async()=>{
@@ -395,9 +554,13 @@ function stopShare(){
   scrStream.getTracks().forEach(t=>t.stop());pushVideo();
 }
 $('bEnd').onclick=()=>{
-  if(isHost){if(pc){sig({t:'bye',to:pc.peerId});lost()}else toast('Пока никого нет на связи',1800);return}
-  if(pc)sig({t:'bye',to:pc.peerId});
-  hangup('Звонок окончен');
+  if(mode==='link-host'){
+    if(pc){byeGot=true;sig({t:'bye',to:pc.peerId});lost();toast('Ученик отключён. Нажми ещё раз, чтобы выйти',2500)}
+    else endCall();
+    return;
+  }
+  if(mode==='link-guest'){if(pc)sig({t:'bye',to:pc.peerId});return hangup('Звонок окончен')}
+  endCall(connectedOnce?'Звонок окончен':'');
 };
 $('copy').onclick=async()=>{
   const u=$('url').textContent;
@@ -426,6 +589,262 @@ $('sCam').onchange=async e=>{camId=e.target.value;await openCam();if(camTrack&&!
 $('sOut').onchange=e=>{sinkId=e.target.value;$('rv').setSinkId&&$('rv').setSinkId(sinkId).catch(()=>{})};
 $('sGain').oninput=e=>{if(micOn)micGain.gain.value=+e.target.value};
 
-if(!isHost){$('lt').textContent='Тебя зовут на урок';$('ls').textContent='Нажми кнопку, разреши микрофон и камеру, и вы на связи.';$('go').textContent='Войти в звонок'}
+/* ================= профиль, контакты, звонки по нику ================= */
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+let tok=LS.get('sosacall-token'),prof=null,es=null,esT;
+async function api(path,body){
+  const h={};if(tok)h.Authorization='Bearer '+tok;if(body)h['Content-Type']='application/json';
+  let r;try{r=await fetch(API+path,{method:body?'POST':'GET',headers:h,body:body?JSON.stringify(body):undefined})}
+  catch(e){throw new Error('Нет связи с сервером')}
+  const j=await r.json().catch(()=>({error:'Сервер не ответил'}));
+  if(r.status===401&&tok&&!/^\/(login|register)/.test(path)){logout(true);throw new Error('Войди заново')}
+  if(!r.ok)throw new Error(j.error||'Ошибка');
+  return j;
+}
+const COLORS=['#0a9e98','#fd5e53','#f2a33a','#6c7ae0','#2fbf8f','#d46aa8','#3a8fd8','#8a6ad4'];
+function paintAva(el,nick,on){
+  let h=0;for(const c of nick.toLowerCase())h=(h*31+c.codePointAt(0))>>>0;
+  el.style.background=COLORS[h%COLORS.length];el.textContent=[...nick][0];el.classList.toggle('on',!!on);
+}
+function ago(t){
+  if(!t)return 'не в сети';const m=Math.round((Date.now()-t)/60000);
+  return 'не в сети · '+(m<1?'только что':m<60?m+' мин назад':m<1440?Math.round(m/60)+' ч назад':Math.round(m/1440)+' дн назад');
+}
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+function iconBtn(cls,icon,title){const b=el('button',cls+' press');b.title=title;b.innerHTML=`<svg><use href="#${icon}"/></svg>`;return b}
+
+/* ---------- вход ---------- */
+let authMode='in';
+function setAuth(m){
+  authMode=m;$('tIn').classList.toggle('on',m==='in');$('tUp').classList.toggle('on',m==='up');
+  $('aGo').textContent=m==='in'?'Войти':'Создать профиль';
+  $('aTip').innerHTML=m==='in'?'Пришла ссылка на урок? Просто открой её — профиль не нужен.':'Ник видят друзья, по нему тебя находят.<br>PIN запомни: восстановить его нельзя.';
+  $('aErr').classList.add('hide');
+}
+$('tIn').onclick=()=>setAuth('in');$('tUp').onclick=()=>setAuth('up');
+function pinDots(){
+  const v=$('aPin').value,cells=$('pinBox').querySelectorAll('i');
+  cells.forEach((c,i)=>{c.classList.toggle('f',i<v.length);c.classList.toggle('cur',i===Math.min(v.length,3))});
+}
+$('aPin').oninput=()=>{$('aPin').value=$('aPin').value.replace(/\D/g,'').slice(0,4);pinDots();if($('aPin').value.length===4&&$('aNick').value.trim())authGo()};
+$('aPin').onfocus=()=>{$('pinBox').classList.add('focus');pinDots()};$('aPin').onblur=()=>$('pinBox').classList.remove('focus');
+$('aNick').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('aPin').focus()}};
+$('aGo').onclick=()=>authGo();
+let authBusy=false;
+async function authGo(){
+  if(authBusy)return;
+  const nick=$('aNick').value.trim(),pin=$('aPin').value,err=t=>{$('aErr').textContent=t;$('aErr').classList.remove('hide')};
+  if(nick.length<3)return err('Ник — от 3 символов');
+  if(!/^\d{4}$/.test(pin))return err('PIN — 4 цифры');
+  authBusy=true;$('aGo').disabled=true;
+  try{
+    const r=await api(authMode==='in'?'/login':'/register',{nick,pin,legacyRoom:legacyRoom()});
+    tok=r.token;LS.set('sosacall-token',tok);$('aPin').value='';pinDots();$('aPin').blur();
+    await boot();
+  }catch(e){
+    err(e.message);$('aPin').value='';pinDots();
+    $('pinBox').classList.remove('shake');void $('pinBox').offsetWidth;$('pinBox').classList.add('shake');
+  }finally{authBusy=false;$('aGo').disabled=false}
+}
+function showAuth(){
+  ['lobby','home','stage','ring','wait'].forEach(i=>$(i).classList.add('hide'));
+  $('auth').classList.remove('hide');setAuth(authMode);
+}
+async function logout(silent){
+  let endpoint;try{const s=await (await navigator.serviceWorker?.getRegistration())?.pushManager.getSubscription();endpoint=s&&s.endpoint}catch(e){}
+  if(!silent&&tok)api('/logout',{endpoint}).catch(()=>{});
+  tok=null;prof=null;LS.set('sosacall-token',null);authMode='in';
+  if(es){es.close();es=null}clearTimeout(esT);
+  showAuth();
+}
+
+/* ---------- дом ---------- */
+function showHome(){
+  ['lobby','auth','stage','ring','wait'].forEach(i=>$(i).classList.add('hide'));
+  $('home').classList.remove('hide');renderHome();
+}
+let openRow=null;
+function renderHome(){
+  if(!prof)return;
+  $('hNick').textContent=prof.nick;paintAva($('hAva'),prof.nick,es&&es.readyState===1);
+  $('hSub').textContent=es&&es.readyState===1?'в сети':'подключаюсь…';
+  // заявки ко мне
+  const rq=$('reqList');rq.innerHTML='';$('reqBox').classList.toggle('hide',!prof.incoming.length);
+  for(const f of prof.incoming){
+    const r=el('div','row'),a=el('div','ava'),n=el('div','nm');paintAva(a,f.nick,f.online);
+    n.append(el('b',null,f.nick),el('small',null,'хочет в контакты'));
+    const y=el('button','mini go press','Принять'),x=el('button','mini no press','✕');
+    y.onclick=()=>friendAct('/friend/accept',f.nick,f.nick+' теперь в контактах');
+    x.onclick=()=>friendAct('/friend/decline',f.nick);
+    r.append(a,n,y,x);rq.append(r);
+  }
+  // контакты
+  const fl=$('frList');fl.innerHTML='';
+  if(!prof.friends.length)fl.append(el('div','empty','Пока никого. Добавь друга по нику ниже — он получит заявку, и как только примет, сможете созваниваться.'));
+  for(const f of prof.friends){
+    const r=el('div','row'),a=el('div','ava'),n=el('div','nm');paintAva(a,f.nick,f.online);
+    n.append(el('b',null,f.nick),el('small',f.online?'on':null,f.online?'в сети':ago(f.seen)));
+    if(openRow===f.nick){
+      const x=el('button','mini no press','Удалить');x.onclick=()=>{if(confirm('Удалить '+f.nick+' из контактов?'))friendAct('/friend/decline',f.nick,f.nick+' удалён')};
+      r.append(a,n,x);
+    }else{
+      const c=iconBtn('call','i-phone','Позвонить');c.onclick=()=>callTo(f.nick);
+      r.append(a,n,c);
+    }
+    n.onclick=()=>{openRow=openRow===f.nick?null:f.nick;renderHome()};
+    fl.append(r);
+  }
+  // мои заявки
+  const ol=$('outList');ol.innerHTML='';
+  for(const f of prof.outgoing){
+    const r=el('div','row'),a=el('div','ava'),n=el('div','nm');paintAva(a,f.nick,false);
+    n.append(el('b',null,f.nick),el('small',null,'ждём, пока примет'));
+    const x=el('button','mini press','Отменить');x.onclick=()=>friendAct('/friend/decline',f.nick);
+    r.append(a,n,x);ol.append(r);
+  }
+  renderBanners();
+}
+async function refresh(){try{prof=await api('/me');renderHome()}catch(e){}}
+async function friendAct(path,nick,ok){
+  try{prof=await api(path,{nick});openRow=null;renderHome();if(ok)toast(ok,2200)}catch(e){toast(e.message)}
+}
+$('addF').onsubmit=async e=>{
+  e.preventDefault();const nick=$('addNick').value.trim();if(!nick)return;
+  try{
+    const was=prof.friends.length;prof=await api('/friend/request',{nick});$('addNick').value='';$('addNick').blur();renderHome();
+    const k=nick.toLowerCase(),nm=([...prof.friends,...prof.outgoing].find(f=>f.nick.toLowerCase()===k)||{nick}).nick;
+    toast(prof.friends.length>was?nm+' теперь в контактах':'Заявка ушла. Как только '+nm+' примет — сможете звонить',3200);
+  }catch(x){toast(x.message)}
+};
+async function startLink(){
+  try{await prepMedia()}catch(e){stopMedia();toast('Браузер не дал микрофон');return}
+  mode='link-host';curRoom=prof.room;enterStage();startHost(prof.room);
+}
+$('hLink').onclick=$('hLink2').onclick=startLink;
+$('hOut').onclick=()=>{if(confirm('Выйти из профиля на этом устройстве?'))logout()};
+
+/* ---------- поток событий с сервера ---------- */
+function connectES(){
+  if(!tok)return;if(es)es.close();clearTimeout(esT);
+  es=new EventSource(API+'/events?t='+encodeURIComponent(tok));
+  es.onopen=()=>{refresh()};
+  es.onerror=()=>{renderHome();if(es.readyState===2){esT=setTimeout(()=>{if(tok){refresh();connectES()}},4000)}};
+  es.addEventListener('state',()=>refresh());
+  es.addEventListener('ring',e=>onRing(JSON.parse(e.data)));
+  es.addEventListener('cancel',e=>{const d=JSON.parse(e.data);if(ringing&&ringing.room===d.room){stopRing();toast('Пропущенный от '+d.from,4000)}});
+  es.addEventListener('taken',e=>{const d=JSON.parse(e.data);if(ringing&&ringing.room===d.room)stopRing()});
+  es.addEventListener('answered',e=>{const d=JSON.parse(e.data);if(mode==='call-host'&&curRoom===d.room){$('ws').textContent='Ответил, соединяю…';status('соединяю…')}});
+  es.addEventListener('declined',e=>{const d=JSON.parse(e.data);if(mode==='call-host'&&curRoom===d.room){byeGot=true;endCall(d.busy?d.nick+' сейчас занят':d.nick+' сбросил')}});
+  es.addEventListener('timeout',e=>{const d=JSON.parse(e.data);if(mode==='call-host'&&curRoom===d.room&&!connectedOnce){byeGot=true;endCall(d.nick+' не ответил')}});
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState!=='visible'||!tok)return;
+  if(!es||es.readyState===2)connectES();else refresh();
+});
+
+/* ---------- звонки ---------- */
+async function callTo(nick){
+  if(mode)return;
+  try{await prepMedia()}catch(e){stopMedia();toast('Браузер не дал микрофон');return}
+  let r;try{r=await api('/call',{to:nick})}catch(e){stopMedia();toast(e.message);return}
+  mode='call-host';curRoom=r.room;peerNick=nick;enterStage();startHost(r.room,nick);
+}
+let ringing=null;
+function onRing(d){
+  if(mode){if(curRoom!==d.room)api('/call/decline',{room:d.room,busy:true}).catch(()=>{});return}
+  if(ringing&&ringing.room===d.room)return;
+  ringing=d;paintAva($('rAva'),d.from,false);$('rName').textContent=d.from;
+  $('ring').classList.remove('hide');ringtone(true);
+}
+function stopRing(){ringing=null;$('ring').classList.add('hide');ringtone(false)}
+$('rNo').onclick=()=>{const d=ringing;stopRing();if(d)api('/call/decline',{room:d.room}).catch(()=>{})};
+$('rYes').onclick=async()=>{
+  const d=ringing;if(!d)return;stopRing();
+  try{await prepMedia()}catch(e){stopMedia();toast('Браузер не дал микрофон');api('/call/decline',{room:d.room}).catch(()=>{});return}
+  try{await api('/call/answer',{room:d.room})}catch(e){stopMedia();toast(e.message);return}
+  mode='call-guest';curRoom=d.room;peerNick=d.from;enterStage();startGuest(d.room);
+};
+// рингтон: мягкий колокольчик на 432 Гц, звучит только при входящем
+let rctx,rT;
+document.addEventListener('pointerdown',()=>{if(!rctx)try{rctx=new AudioContext()}catch(e){}else if(rctx.state==='suspended')rctx.resume()},{passive:true});
+function ringtone(on){
+  clearInterval(rT);if(navigator.vibrate)navigator.vibrate(0);if(!on)return;
+  const bell=()=>{
+    if(navigator.vibrate)navigator.vibrate([350,150,350]);
+    try{
+      if(!rctx)rctx=new AudioContext();if(rctx.state==='suspended')rctx.resume();
+      const t0=rctx.currentTime;
+      [[432,0],[648,.22],[540,.44]].forEach(([f,dt])=>{
+        const o=rctx.createOscillator(),g=rctx.createGain();o.type='sine';o.frequency.value=f;
+        g.gain.setValueAtTime(0,t0+dt);g.gain.linearRampToValueAtTime(.16,t0+dt+.015);g.gain.exponentialRampToValueAtTime(.0005,t0+dt+1.3);
+        o.connect(g).connect(rctx.destination);o.start(t0+dt);o.stop(t0+dt+1.35);
+      });
+    }catch(e){}
+  };
+  bell();rT=setInterval(bell,2400);
+}
+
+/* ---------- приложение на телефон и пуши ---------- */
+const inFrame=top!==self;
+const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const pushOK='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!inFrame;
+let installEvt=null;
+if('serviceWorker' in navigator&&!inFrame){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+  navigator.serviceWorker.addEventListener('message',e=>{
+    const d=e.data&&(e.data.click||e.data.push);if(!d)return;
+    if(d.type==='ring'&&e.data.click)checkRing(d.room,d.from);
+  });
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;renderBanners()});
+addEventListener('appinstalled',()=>{installEvt=null;renderBanners()});
+const b64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+async function subscribePush(){
+  const reg=await navigator.serviceWorker.ready;
+  let s=await reg.pushManager.getSubscription();
+  if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(prof.vapid)});
+  await api('/push/sub',{sub:s.toJSON()});
+}
+function banner(text,btn,fn){
+  const b=el('div','banner'),t=el('div');t.innerHTML=text;b.append(t);
+  if(btn){const x=el('button','mini press',btn);x.onclick=fn;b.append(x)}
+  $('banners').append(b);
+}
+function renderBanners(){
+  const box=$('banners');if(!box)return;box.innerHTML='';
+  if(inFrame){banner('Чтобы звонки приходили на телефон, открой Созвон напрямую:<br><b>'+location.host+location.pathname+'</b>');return}
+  if(iOS&&!standalone){banner('Поставь Созвон как приложение: внизу Safari нажми <b>«Поделиться»</b> → <b>«На экран „Домой“»</b>. Только так айфон будет звонить, когда Созвон закрыт.');return}
+  if(installEvt)banner('Поставь Созвон как приложение — значок на экране, звонки приходят как в мессенджере.','Поставить',async()=>{installEvt.prompt();await installEvt.userChoice.catch(()=>{});installEvt=null;renderBanners()});
+  if(pushOK&&Notification.permission==='default')banner('Включи уведомления — узнаешь о звонке, даже когда Созвон закрыт.','Включить',async()=>{
+    const p=await Notification.requestPermission();
+    if(p==='granted'){try{await subscribePush();await api('/push/test',{});toast('Уведомления включены — сейчас придёт проверочное')}catch(e){toast('Не получилось включить: '+e.message)}}
+    renderBanners();
+  });
+  else if(pushOK&&Notification.permission==='denied')banner('Уведомления запрещены в настройках браузера — звонки придут, только когда Созвон открыт.');
+}
+async function checkRing(rm,from){
+  try{const s=await api('/call/status?room='+encodeURIComponent(rm));
+    if(s.state==='ringing')onRing({room:rm,from:s.from});else if(!mode)toast('Пропущенный от '+(from||s.from||'друга'),4000);
+  }catch(e){}
+}
+
+/* ---------- запуск ---------- */
+async function boot(){
+  if(room){ // ученик по ссылке — профиль не нужен
+    $('lt').textContent='Тебя зовут на урок';$('ls').textContent='Нажми кнопку, разреши микрофон и камеру, и вы на связи.';$('go').textContent='Войти в звонок';
+    $('lobby').classList.remove('hide');return;
+  }
+  if(!tok)return showAuth();
+  try{prof=await api('/me')}
+  catch(e){if(!tok)return;toast(e.message+'. Пробую ещё…');setTimeout(boot,4000);return}
+  showHome();connectES();
+  if(pushOK&&Notification.permission==='granted')subscribePush().catch(()=>{});
+  const rr=qs.get('ring'),cb=qs.get('callback');
+  if(rr)checkRing(rr,qs.get('from'));
+  if(cb)toast('Пропущенный от '+cb+' — нажми трубку, чтобы перезвонить',4500);
+  if(rr||cb)history.replaceState(null,'',location.pathname);
+}
+boot();
 </script>
 </body></html>
